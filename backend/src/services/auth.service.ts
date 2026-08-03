@@ -97,6 +97,7 @@ export const verifyEmail = async (token: string) => {
 };
 
 
+
 export const loginUser = async (data: LoginInput) => {
   const { email, password } = data;
 

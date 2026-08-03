@@ -16,7 +16,7 @@ export const register = async (req: Request, res: Response) => {
     // Send response
     return res.status(201).json({
       success: true,
-      message: "Registration successful.",
+      message: "Registration successful! Please check your email to verify your account.",
     });
   } catch (error) {
     return res.status(400).json({
