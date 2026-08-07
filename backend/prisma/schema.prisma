@@ -13,6 +13,8 @@ enum Role {
   ADMIN
 }
 
+
+
 model User {
   id                String   @id @default(cuid())
   name              String
@@ -70,6 +72,7 @@ model ResumeAnalysis {
 
   @@index([resumeId])
 }
+
 
 
 model JobDescription {

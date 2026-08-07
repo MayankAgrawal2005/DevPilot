@@ -3,7 +3,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 
 import authRoutes from "./routes/auth.routes";
-
+import resumeRoutes from "./routes/resume.routes";
 const app = express();
 
 // Middlewares
@@ -21,5 +21,5 @@ app.get("/api/v1/health", (req, res) => {
 
 // Auth Routes
 app.use("/api/v1/auth", authRoutes);
-
+app.use("/api/v1/resume", resumeRoutes);
 export default app;
