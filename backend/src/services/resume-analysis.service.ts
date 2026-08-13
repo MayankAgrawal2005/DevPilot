@@ -4,6 +4,7 @@ import { openRouter } from "../config/ai";
 import { createResumeAnalysis, } from "../repositories/resume-analysis.repository";
 import { findResumeAnalysisByResumeId } from "../repositories/resume-analysis.repository";
 import { resumeAnalysisSchema, } from "../validations/resume-analysis.validation";
+import { generateResumeAnalysisPDF } from "./pdf.service";
 
 export const extractResumeText = async (
     userId: string,
@@ -207,4 +208,49 @@ export const getResumeAnalysisByResumeId = async (
   }
 
   return analysis;
+};
+
+
+export const downloadResumeAnalysisPDF = async (
+  userId: string,
+  resumeId: string
+) => {
+  const resume = await findResumeByIdAndUserId(
+    resumeId,
+    userId
+  );
+
+  if (!resume) {
+    throw new Error("Resume not found.");
+  }
+
+  const analysis =
+    await findResumeAnalysisByResumeId(resumeId);
+
+  if (!analysis) {
+    throw new Error(
+      "Resume has not been analyzed yet."
+    );
+  }
+
+  const pdfBuffer =
+    await generateResumeAnalysisPDF(
+      resume.title,
+      {
+  resumeScore: analysis.resumeScore,
+  profile: analysis.profile as string,
+  strengths: analysis.strengths as string[],
+  weaknesses: analysis.weaknesses as string[],
+  skills: analysis.skills as string[],
+  skillGaps: analysis.skillGaps as string[],
+  recommendedSkills: analysis.recommendedSkills as string[],
+  careerPaths: analysis.careerPaths as string[],
+  suggestions: analysis.suggestions as string[],
+}
+    );
+
+  return {
+    pdfBuffer,
+    title: resume.title,
+  };
 };

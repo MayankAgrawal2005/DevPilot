@@ -3,6 +3,9 @@ import { Request, Response } from "express";
 import {extractResumeText,analyzeResumeById} from "../services/resume-analysis.service";
 
 import {getResumeAnalysisByResumeId,} from "../services/resume-analysis.service";
+
+
+import { downloadResumeAnalysisPDF } from "../services/resume-analysis.service";
 export const extractResumeTextController = async (
   req: Request,
   res: Response
@@ -113,6 +116,46 @@ export const getResumeAnalysisController = async (
     const err = error as Error;
 
     return res.status(404).json({
+      success: false,
+      message: err.message,
+    });
+  }
+};
+
+
+
+export const downloadResumeAnalysisPDFController = async (
+  req: Request,
+  res: Response
+) => {
+  try {
+    const { userId } = req.user as {
+      userId: string;
+    };
+
+    const { resumeId } = req.params;
+
+    const { pdfBuffer, title } =
+      await downloadResumeAnalysisPDF(
+        userId,
+        resumeId as string
+      );
+
+    res.setHeader(
+      "Content-Type",
+      "application/pdf"
+    );
+
+    res.setHeader(
+      "Content-Disposition",
+      `attachment; filename="${title}-analysis.pdf"`
+    );
+
+    return res.send(pdfBuffer);
+  } catch (error) {
+    const err = error as Error;
+
+    return res.status(400).json({
       success: false,
       message: err.message,
     });

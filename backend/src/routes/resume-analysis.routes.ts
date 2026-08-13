@@ -17,7 +17,7 @@
 // export default router;
 
 import { Router } from "express";
-
+import { downloadResumeAnalysisPDFController } from "../controllers/resume-analysis.controller";
 import { authenticate } from "../middlewares/auth.middleware";
 import { getResumeAnalysisController } from "../controllers/resume-analysis.controller";
 import {
@@ -36,5 +36,12 @@ router.post("/:resumeId/analyze",authenticate,analyzeResumeController
 );
 
 router.get("/:resumeId",authenticate,getResumeAnalysisController
+);
+
+
+router.get(
+  "/:resumeId/pdf",
+  authenticate,
+  downloadResumeAnalysisPDFController
 );
 export default router;

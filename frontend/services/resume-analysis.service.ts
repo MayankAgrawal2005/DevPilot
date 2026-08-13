@@ -53,3 +53,19 @@ export const getResumeAnalysis = async (
     }
   );
 };
+
+
+export const downloadResumeReport = async (
+  resumeId: string
+) => {
+  const token = localStorage.getItem("accessToken");
+
+  return await api<Blob>(
+    `/resume-analysis/${resumeId}/pdf`,
+    {
+      method: "GET",
+      token: token ?? undefined,
+      responseType: "blob",
+    }
+  );
+};

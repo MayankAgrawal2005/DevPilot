@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 
-import { FileText, Loader2, ExternalLink, Trash2, Pencil, Sparkles,Upload ,ChevronDown, ChevronUp 
+import { FileText, Loader2, ExternalLink, Trash2, Pencil, Sparkles,Upload ,ChevronDown, ChevronUp , Download
 } from "lucide-react";
 
 import {getUserResumes,deleteResume,updateResume,type Resume,} from "@/services/resume.service";
-
+import { downloadResumeReport } from "@/services/resume-analysis.service";
 import {analyzeResume, getResumeAnalysis, type ResumeAnalysis,} from "@/services/resume-analysis.service";
 
 import { showError, showSuccess } from "@/lib/toast";
@@ -72,6 +72,8 @@ const ResumeList = ({
   const [selectedResumeId, setSelectedResumeId] =
   useState<string | null>(null);
 
+  const [downloadingId, setDownloadingId] =
+  useState<string | null>(null);
 
 
   // ==========================================
@@ -316,6 +318,37 @@ const handleViewAnalysis = async (
     showError(getErrorMessage(error));
   } finally {
     setViewingId(null);
+  }
+};
+
+
+const handleDownloadReport = async (
+  resume: Resume
+) => {
+  try {
+    setDownloadingId(resume.id);
+
+    const blob =
+      await downloadResumeReport(resume.id);
+
+    const url =
+      window.URL.createObjectURL(blob);
+
+    const link =
+      document.createElement("a");
+
+    link.href = url;
+    link.download = `${resume.title}-analysis.pdf`;
+
+    document.body.appendChild(link);
+    link.click();
+
+    link.remove();
+    window.URL.revokeObjectURL(url);
+  } catch (error) {
+    showError(getErrorMessage(error));
+  } finally {
+    setDownloadingId(null);
   }
 };
 
@@ -622,7 +655,41 @@ const handleViewAnalysis = async (
   <p className="mt-2 text-sm text-muted-foreground">
     AI evaluated formatting, skills, projects, and overall resume quality.
   </p>
+
+
+
 </div>
+
+
+
+             <Button
+  variant="outline"
+  className="w-full  "
+  disabled={
+    downloadingId === selectedResumeId
+  }
+  onClick={() => {
+    const resume = resumes.find(
+      (r) => r.id === selectedResumeId
+    );
+
+    if (resume) {
+      handleDownloadReport(resume);
+    }
+  }}
+>
+  {downloadingId === selectedResumeId ? (
+    <>
+      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+      Downloading...
+    </>
+  ) : (
+    <>
+      <Download className="mr-2 h-4 w-4" />
+      Download Report
+    </>
+  )}
+</Button>
 
                     {/* Profile */}
 
