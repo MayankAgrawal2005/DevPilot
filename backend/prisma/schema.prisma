@@ -13,59 +13,59 @@ enum Role {
   ADMIN
 }
 
-
-
 model User {
-  id                String   @id @default(cuid())
-  name              String
-  email             String   @unique
-  password          String
-  avatarUrl         String?
-  role              Role     @default(USER)
-  isEmailVerified   Boolean  @default(false)
-  isActive          Boolean  @default(true)
-  lastLogin         DateTime?
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
+  id              String    @id @default(cuid())
+  name            String
+  email           String    @unique
+  password        String
+  avatarUrl       String?
+  role            Role      @default(USER)
+  isEmailVerified Boolean   @default(false)
+  isActive        Boolean   @default(true)
+  lastLogin       DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
 
   // Relations
-  resumes                   Resume[]
-  jobDescriptions           JobDescription[]
-  refreshTokens             RefreshToken[]
-  passwordResetTokens       PasswordResetToken[]
-  emailVerificationTokens   EmailVerificationToken[]
+  resumes                 Resume[]
+  jobDescriptions         JobDescription[]
+  refreshTokens           RefreshToken[]
+  passwordResetTokens     PasswordResetToken[]
+  emailVerificationTokens EmailVerificationToken[]
 }
 
 // Resume model 
 
-
 model Resume {
-  id         String   @id @default(cuid())
-  userId     String
-  title      String
-  resumeUrl  String
-  fileName   String
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  resumeUrl String
+  fileName  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   // Relations
-  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  analyses  ResumeAnalysis[]
-  matches   ResumeMatch[]
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  analyses ResumeAnalysis[]
+  matches  ResumeMatch[]
 
   @@index([userId])
 }
 
-
 model ResumeAnalysis {
-  id             String   @id @default(cuid())
-  resumeId       String
-  atsScore       Int
-  strengths      Json
-  weaknesses     Json
-  missingSkills  Json
-  suggestions    Json
-  createdAt      DateTime @default(now())
+  id                String   @id @default(cuid())
+  resumeId          String
+  resumeScore       Int
+  profile           String?
+  strengths         Json
+  weaknesses        Json
+  skills            Json
+  skillGaps         Json
+  recommendedSkills Json
+  careerPaths       Json
+  suggestions       Json
+  createdAt         DateTime @default(now())
 
   // Relations
   resume Resume @relation(fields: [resumeId], references: [id], onDelete: Cascade)
@@ -73,40 +73,37 @@ model ResumeAnalysis {
   @@index([resumeId])
 }
 
-
-
 model JobDescription {
-  id              String   @id @default(cuid())
-  userId          String
-  title           String
-  companyName     String
-  jobDescription  String
-  jobUrl          String?
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  id             String   @id @default(cuid())
+  userId         String
+  title          String
+  companyName    String
+  jobDescription String
+  jobUrl         String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   // Relations
-  user    User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   matches ResumeMatch[]
 
   @@index([userId])
 }
 
-
 model ResumeMatch {
-  id               String   @id @default(cuid())
+  id               String @id @default(cuid())
   resumeId         String
   jobDescriptionId String
 
-  matchScore       Int
+  matchScore Int
 
-  matchedSkills    Json
-  missingSkills    Json
-  strengths        Json
-  weaknesses       Json
-  suggestions      Json
+  matchedSkills Json
+  missingSkills Json
+  strengths     Json
+  weaknesses    Json
+  suggestions   Json
 
-  createdAt        DateTime @default(now())
+  createdAt DateTime @default(now())
 
   // Relations
   resume         Resume         @relation(fields: [resumeId], references: [id], onDelete: Cascade)
@@ -116,13 +113,12 @@ model ResumeMatch {
   @@index([jobDescriptionId])
 }
 
-
 model RefreshToken {
-  id         String   @id @default(cuid())
-  userId     String
-  tokenHash  String   @unique
-  expiresAt  DateTime
-  createdAt  DateTime @default(now())
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
 
   // Relations
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -131,12 +127,12 @@ model RefreshToken {
 }
 
 model PasswordResetToken {
-  id         String    @id @default(cuid())
-  userId     String
-  tokenHash  String    @unique
-  expiresAt  DateTime
-  usedAt     DateTime?
-  createdAt  DateTime  @default(now())
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
 
   // Relations
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -144,14 +140,13 @@ model PasswordResetToken {
   @@index([userId])
 }
 
-
 model EmailVerificationToken {
-  id         String    @id @default(cuid())
-  userId     String
-  tokenHash  String    @unique
-  expiresAt  DateTime
-  usedAt     DateTime?
-  createdAt  DateTime  @default(now())
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
 
   // Relations
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)

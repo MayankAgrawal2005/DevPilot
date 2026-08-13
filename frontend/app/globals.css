@@ -128,3 +128,53 @@
     @apply font-sans;
   }
 }
+
+
+
+
+
+/* Toast Container */
+/* Toast Container */
+.custom-toast {
+  width: 340px !important;
+  min-height: 72px !important;
+  border-radius: 16px !important;
+  padding: 14px 16px !important;
+  border: none !important;
+  box-shadow: 0 8px 20px rgba(16, 24, 40, 0.1) !important;
+}
+
+/* Success */
+.custom-toast-success {
+  background: #d8f3dc !important;
+  color: #1b4332 !important;
+}
+
+/* Error */
+.custom-toast-error {
+  background: #ffe5e5 !important;
+  color: #7f1d1d !important;
+}
+
+/* Title */
+.custom-toast-title {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  margin-bottom: 2px !important;
+}
+
+/* Description */
+.custom-toast-description {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: rgba(27, 67, 50, 0.8) !important;
+  line-height: 1.35 !important;
+}
+
+/* Close button */
+.custom-toast-close {
+  background: transparent !important;
+  border: none !important;
+  color: #64748b !important;
+}
